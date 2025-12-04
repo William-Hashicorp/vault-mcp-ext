@@ -280,6 +280,11 @@ Reads a secret from a KV mount in Vault.
 - `mount`: The mount path of the secret engine
 - `path`: The full path to read the secret from
 
+#### read_kv_certificate_metadata
+Reads certificates stored as KV secrets under a parent path, extracts metadata from each certificate, and returns aggregated metadata. Lists all sub-paths (domain names) under the given path, reads certificate files (fullchain or fullchain.pem) from each domain, parses the certificates, and extracts metadata (common name, subject, issuer, validity dates, SANs, key usage, etc.).
+- `mount`: The mount path of the secret engine (e.g., "secrets" if certificates are at "secrets/acme/domain1/fullchain.pem")
+- `path`: The parent path under which certificate secrets are stored (e.g., "acme")
+
 ### PKI Tools
 
 #### enable_pki
@@ -317,6 +322,20 @@ Reads a PKI role configuration.
 #### list_pki_roles
 Lists all PKI roles in a mount.
 - `mount`: The mount path of the PKI engine
+
+#### list_pki_certificate
+Lists certificate serial numbers issued by a PKI mount. Revoked certificates are automatically excluded from the list.
+- `mount`: The mount path of the PKI engine
+
+#### read_pki_metadata
+Reads metadata for a specific certificate serial without returning the full certificate.
+- `mount`: The mount path of the PKI engine
+- `serial`: Serial number of the certificate (matching `list_pki_certificate` output)
+
+#### read_pki_certificate_metadata
+Reads a certificate from Vault and extracts metadata information from the certificate itself (common name, subject, issuer, validity dates, SANs, key usage, etc.).
+- `mount`: The mount path of the PKI engine
+- `serial`: Serial number of the certificate (matching `list_pki_certificate` output)
 
 #### delete_pki_role
 Deletes a PKI role.

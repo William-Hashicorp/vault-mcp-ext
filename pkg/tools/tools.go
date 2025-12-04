@@ -36,6 +36,9 @@ func InitTools(hcServer *server.MCPServer, logger *log.Logger) {
 	deleteSecretTool := kv.DeleteSecret(logger)
 	hcServer.AddTool(deleteSecretTool.Tool, deleteSecretTool.Handler)
 
+	readKvCertificateMetadata := kv.ReadKvCertificateMetadata(logger)
+	hcServer.AddTool(readKvCertificateMetadata.Tool, readKvCertificateMetadata.Handler)
+
 	// Tools for PKI management
 	enablePkiTool := pki.EnablePki(logger)
 	hcServer.AddTool(enablePkiTool.Tool, enablePkiTool.Handler)
@@ -54,6 +57,15 @@ func InitTools(hcServer *server.MCPServer, logger *log.Logger) {
 
 	readPkiRole := pki.ReadPkiRole(logger)
 	hcServer.AddTool(readPkiRole.Tool, readPkiRole.Handler)
+
+	listPkiCertificate := pki.ListPkiCertificate(logger)
+	hcServer.AddTool(listPkiCertificate.Tool, listPkiCertificate.Handler)
+
+	readPkiMetadata := pki.ReadPkiMetadata(logger)
+	hcServer.AddTool(readPkiMetadata.Tool, readPkiMetadata.Handler)
+
+	readPkiCertificateMetadata := pki.ReadPkiCertificateMetadata(logger)
+	hcServer.AddTool(readPkiCertificateMetadata.Tool, readPkiCertificateMetadata.Handler)
 
 	createPkiRole := pki.CreatePkiRole(logger)
 	hcServer.AddTool(createPkiRole.Tool, createPkiRole.Handler)
